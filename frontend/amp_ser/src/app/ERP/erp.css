@@ -1,0 +1,471 @@
+.erp-container {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #ecf0f1;
+  overflow: hidden;
+}
+
+.erp-header {
+  width: 100%;
+  min-height: 100px;
+  background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 30px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  z-index: 100;
+  gap: 10px;
+}
+.erp-header .erp-title {
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+  margin: 0;
+}
+.erp-header .erp-controles {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.erp-header .nav-btn {
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.2);
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.erp-header .nav-btn:hover {
+  background-color: rgba(255, 255, 255, 0.4);
+  transform: scale(1.1);
+}
+.erp-header .nav-btn:active {
+  transform: scale(0.95);
+}
+.erp-header .hoje-btn {
+  padding: 8px 16px;
+  border: 2px solid white;
+  border-radius: 5px;
+  background-color: transparent;
+  color: white;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.erp-header .hoje-btn:hover {
+  background-color: white;
+  color: #3498db;
+}
+.erp-header .erp-filtros {
+  display: flex;
+  gap: 10px;
+}
+.erp-header .erp-filtros .filtro-btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  background-color: rgba(255, 255, 255, 0.2);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.erp-header .erp-filtros .filtro-btn:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+.erp-header .erp-filtros .filtro-btn.active {
+  background-color: white;
+  color: #3498db;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+.erp-header .periodo-info {
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: capitalize;
+  background-color: rgba(0, 0, 0, 0.2);
+  padding: 6px 16px;
+  border-radius: 20px;
+}
+
+.erp-calendario {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+  background-color: white;
+  margin: 10px;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.erp-sidebar {
+  width: 300px;
+  background-color: #f8f9fa;
+  border-right: 2px solid #bdc3c7;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+.erp-sidebar .sidebar-header {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #3498db;
+  color: white;
+  font-weight: bold;
+  border-bottom: 2px solid rgb(33.1380753138, 125.1882845188, 186.8619246862);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.erp-sidebar .sidebar-content {
+  padding: 10px;
+}
+.erp-sidebar .ordem-grupo {
+  margin-bottom: 10px;
+  border: 2px solid #bdc3c7;
+  border-radius: 5px;
+  overflow: hidden;
+}
+.erp-sidebar .ordem-grupo .ordem-header {
+  background-color: #3498db;
+  color: white;
+  padding: 10px 12px;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: background-color 0.2s ease;
+}
+.erp-sidebar .ordem-grupo .ordem-header:hover {
+  background-color: rgb(36.9790794979, 139.6987447699, 208.5209205021);
+}
+.erp-sidebar .ordem-grupo .ordem-header.aberta {
+  background-color: rgb(34.6744769874, 130.9924686192, 195.5255230126);
+}
+.erp-sidebar .ordem-grupo .ordem-header .arrow {
+  font-size: 10px;
+  transition: transform 0.2s ease;
+}
+.erp-sidebar .pecas-container {
+  background-color: white;
+}
+.erp-sidebar .peca-grupo {
+  background-color: transparent;
+}
+.erp-sidebar .peca-grupo .peca-nome {
+  padding: 8px 12px 8px 25px;
+  background-color: rgb(233.9355648536, 244.3121338912, 251.2644351464);
+  font-weight: 600;
+  color: #2c3e50;
+  font-size: 13px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background-color 0.2s ease;
+}
+.erp-sidebar .peca-grupo .peca-nome:hover {
+  background-color: rgb(216.6083682008, 235.5205020921, 248.1916317992);
+}
+.erp-sidebar .peca-grupo .peca-nome.aberta {
+  background-color: rgb(203.6129707113, 228.9267782427, 245.8870292887);
+}
+.erp-sidebar .peca-grupo .peca-nome .arrow {
+  font-size: 9px;
+  transition: transform 0.2s ease;
+}
+.erp-sidebar .processos-container {
+  background-color: white;
+}
+.erp-sidebar .processo-item {
+  padding: 8px 12px 8px 45px;
+  border-bottom: 1px solid rgb(216.5901639344, 220.0819672131, 222.4098360656);
+  font-size: 12px;
+  color: #2c3e50;
+  background-color: white;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.erp-sidebar .processo-item:hover {
+  background-color: rgb(188.496, 240.004, 210.338);
+  padding-left: 50px;
+  font-weight: 600;
+}
+.erp-sidebar .processo-item.selecionado {
+  background-color: #3498db;
+  color: white;
+  font-weight: bold;
+  border-left: 4px solid #e74c3c;
+  padding-left: 41px;
+}
+.erp-sidebar .processo-item:last-child {
+  border-bottom: none;
+}
+
+.erp-timeline {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-x: auto;
+  overflow-y: auto;
+}
+.erp-timeline .timeline-header {
+  display: flex;
+  background-color: #3498db;
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+.erp-timeline .timeline-header .dia-header {
+  min-width: 120px;
+  flex: 1;
+  padding: 10px;
+  text-align: center;
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+}
+.erp-timeline .timeline-header .dia-header .dia-semana {
+  font-size: 12px;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+.erp-timeline .timeline-header .dia-header .dia-numero {
+  font-size: 20px;
+  font-weight: bold;
+  margin: 5px 0;
+  position: relative;
+  display: inline-block;
+}
+.erp-timeline .timeline-header .dia-header .dia-mes {
+  font-size: 11px;
+  text-transform: capitalize;
+  opacity: 0.8;
+}
+.erp-timeline .timeline-header .dia-header.overtime .dia-numero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  background: #e74c3c;
+  border-radius: 2px;
+}
+.erp-timeline .timeline-content {
+  flex: 1;
+}
+.erp-timeline .timeline-ordem-grupo {
+  display: flex;
+  flex-direction: column;
+}
+.erp-timeline .timeline-processo-row {
+  display: flex;
+  height: 40px;
+  border-bottom: 1px solid rgb(216.5901639344, 220.0819672131, 222.4098360656);
+}
+.erp-timeline .timeline-processo-row:hover {
+  background-color: white;
+}
+.erp-timeline .timeline-cell {
+  min-width: 120px;
+  flex: 1;
+  border-right: 1px solid rgb(216.5901639344, 220.0819672131, 222.4098360656);
+  padding: 4px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.erp-timeline .timeline-cell .lunch-band {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 42.8571428571%;
+  width: 14.2857142857%;
+  background: rgba(0, 0, 0, 0.15);
+  border-left: 2px solid #000;
+  border-right: 2px solid #000;
+  pointer-events: none;
+}
+
+.alocacao-card {
+  background: linear-gradient(135deg, #95a5a6 0%, #7f8c8d 100%);
+  border-radius: 4px;
+  padding: 4px 8px;
+  color: white;
+  font-size: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.alocacao-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+}
+.alocacao-card.desfocado {
+  opacity: 0.3;
+  filter: grayscale(50%);
+}
+.alocacao-card.selecionado {
+  background: linear-gradient(135deg, #2ecc71 0%, rgb(36.616, 162.384, 89.948) 100%);
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(46, 204, 113, 0.5);
+  border: 2px solid rgb(31.924, 141.576, 78.422);
+  z-index: 10;
+}
+.alocacao-card .funcionario-badge {
+  font-weight: bold;
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.alocacao-card .tempo-info {
+  font-size: 9px;
+  opacity: 0.9;
+}
+
+.alocacao-card.status-amarelo {
+  background: linear-gradient(135deg, #f1c40f 0%, #d4ac0d 100%);
+  color: #2c3e50;
+}
+
+.alocacao-card.status-laranja {
+  background: linear-gradient(135deg, #e67e22 0%, #cf711e 100%);
+}
+
+.alocacao-card.status-vermelho {
+  background: linear-gradient(135deg, #e74c3c 0%, #cb4335 100%);
+}
+
+.alocacao-card.status-azul {
+  background: linear-gradient(135deg, #2980b9 0%, #1f6391 100%);
+}
+
+.alocacao-card.card-incompleto {
+  border-bottom: 3px solid #e74c3c;
+}
+
+.erp-sidebar::-webkit-scrollbar,
+.erp-timeline::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.erp-sidebar::-webkit-scrollbar-track,
+.erp-timeline::-webkit-scrollbar-track {
+  background: #ecf0f1;
+}
+.erp-sidebar::-webkit-scrollbar-thumb,
+.erp-timeline::-webkit-scrollbar-thumb {
+  background: #bdc3c7;
+  border-radius: 4px;
+}
+.erp-sidebar::-webkit-scrollbar-thumb:hover,
+.erp-timeline::-webkit-scrollbar-thumb:hover {
+  background: rgb(161.4098360656, 169.9180327869, 175.5901639344);
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-card {
+  width: 600px;
+  max-width: 90vw;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #3498db;
+  color: #fff;
+  padding: 12px 16px;
+}
+
+.modal-close {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: #fff;
+  border-radius: 4px;
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+}
+
+.modal-body {
+  padding: 16px;
+  display: grid;
+  gap: 8px;
+}
+
+.modal-row {
+  display: flex;
+  gap: 10px;
+  font-size: 14px;
+  color: #2c3e50;
+}
+.modal-row span {
+  font-weight: 600;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  padding: 12px 16px 16px;
+}
+
+.btn {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn.amarelo {
+  background: #f1c40f;
+  color: #2c3e50;
+}
+
+.btn.laranja {
+  background: #e67e22;
+}
+
+.btn.vermelho {
+  background: #e74c3c;
+}
+
+.btn.azul {
+  background: #2980b9;
+}/*# sourceMappingURL=erp.css.map */

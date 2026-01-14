@@ -1,0 +1,515 @@
+// Variáveis de cores
+$cor-primaria: #3498db;
+$cor-secundaria: #2ecc71;
+$cor-fundo: #ecf0f1;
+$cor-borda: #bdc3c7;
+$cor-texto: #2c3e50;
+$cor-destaque: #e74c3c;
+
+// Container principal
+.erp-container {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: $cor-fundo;
+  overflow: hidden;
+}
+
+// Cabeçalho com filtros
+.erp-header {
+  width: 100%;
+  min-height: 100px;
+  background: linear-gradient(135deg, $cor-primaria 0%, #2980b9 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 30px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  z-index: 100;
+  gap: 10px;
+
+  .erp-title {
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    margin: 0;
+  }
+
+  .erp-controles {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .nav-btn {
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.2);
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.4);
+      transform: scale(1.1);
+    }
+
+    &:active {
+      transform: scale(0.95);
+    }
+  }
+
+  .hoje-btn {
+    padding: 8px 16px;
+    border: 2px solid white;
+    border-radius: 5px;
+    background-color: transparent;
+    color: white;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    &:hover {
+      background-color: white;
+      color: $cor-primaria;
+    }
+  }
+
+  .erp-filtros {
+    display: flex;
+    gap: 10px;
+
+    .filtro-btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      background-color: rgba(255, 255, 255, 0.2);
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+
+      &:hover {
+        background-color: rgba(255, 255, 255, 0.3);
+        transform: translateY(-2px);
+      }
+
+      &.active {
+        background-color: white;
+        color: $cor-primaria;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      }
+    }
+  }
+
+  .periodo-info {
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: capitalize;
+    background-color: rgba(0, 0, 0, 0.2);
+    padding: 6px 16px;
+    border-radius: 20px;
+  }
+}
+
+// Container do calendário
+.erp-calendario {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+  background-color: white;
+  margin: 10px;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+// Sidebar com OS/Peças/Processos
+.erp-sidebar {
+  width: 300px;
+  background-color: #f8f9fa;
+  border-right: 2px solid $cor-borda;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+
+  .sidebar-header {
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: $cor-primaria;
+    color: white;
+    font-weight: bold;
+    border-bottom: 2px solid darken($cor-primaria, 10%);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  .sidebar-content {
+    padding: 10px;
+  }
+
+  .ordem-grupo {
+    margin-bottom: 10px;
+    border: 2px solid $cor-borda;
+    border-radius: 5px;
+    overflow: hidden;
+
+    .ordem-header {
+      background-color: $cor-primaria;
+      color: white;
+      padding: 10px 12px;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: background-color 0.2s ease;
+
+      &:hover {
+        background-color: darken($cor-primaria, 5%);
+      }
+
+      &.aberta {
+        background-color: darken($cor-primaria, 8%);
+      }
+
+      .arrow {
+        font-size: 10px;
+        transition: transform 0.2s ease;
+      }
+    }
+  }
+
+  .pecas-container {
+    background-color: lighten($cor-primaria, 47%);
+  }
+
+  .peca-grupo {
+    background-color: transparent;
+
+    .peca-nome {
+      padding: 8px 12px 8px 25px;
+      background-color: lighten($cor-primaria, 42%);
+      font-weight: 600;
+      color: $cor-texto;
+      font-size: 13px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background-color 0.2s ease;
+
+      &:hover {
+        background-color: lighten($cor-primaria, 38%);
+      }
+
+      &.aberta {
+        background-color: lighten($cor-primaria, 35%);
+      }
+
+      .arrow {
+        font-size: 9px;
+        transition: transform 0.2s ease;
+      }
+    }
+  }
+
+  .processos-container {
+    background-color: white;
+  }
+
+  .processo-item {
+    padding: 8px 12px 8px 45px;
+    border-bottom: 1px solid lighten($cor-borda, 10%);
+    font-size: 12px;
+    color: $cor-texto;
+    background-color: white;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background-color: lighten($cor-secundaria, 35%);
+      padding-left: 50px;
+      font-weight: 600;
+    }
+
+    &.selecionado {
+      background-color: $cor-primaria;
+      color: white;
+      font-weight: bold;
+      border-left: 4px solid $cor-destaque;
+      padding-left: 41px;
+    }
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+}
+
+// Timeline (grid de dias)
+.erp-timeline {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-x: auto;
+  overflow-y: auto;
+
+  .timeline-header {
+    display: flex;
+    background-color: $cor-primaria;
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+
+    .dia-header {
+      min-width: 120px;
+      flex: 1;
+      padding: 10px;
+      text-align: center;
+      border-right: 1px solid rgba(255, 255, 255, 0.2);
+
+      .dia-semana {
+        font-size: 12px;
+        text-transform: uppercase;
+        opacity: 0.9;
+      }
+
+      .dia-numero {
+        font-size: 20px;
+        font-weight: bold;
+        margin: 5px 0;
+        position: relative;
+        display: inline-block;
+      }
+
+      .dia-mes {
+        font-size: 11px;
+        text-transform: capitalize;
+        opacity: 0.8;
+      }
+
+      &.overtime .dia-numero::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -4px;
+        height: 2px;
+        background: #e74c3c;
+        border-radius: 2px;
+      }
+    }
+  }
+
+  .timeline-content {
+    flex: 1;
+  }
+
+  .timeline-ordem-grupo {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .timeline-processo-row {
+    display: flex;
+    height: 40px;
+    border-bottom: 1px solid lighten($cor-borda, 10%);
+
+    &:hover {
+      background-color: lighten($cor-primaria, 47%);
+    }
+  }
+
+  .timeline-cell {
+    min-width: 120px;
+    flex: 1;
+    border-right: 1px solid lighten($cor-borda, 10%);
+    padding: 4px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    // Banda de almoço 12:00–13:30 posicionada proporcionalmente
+    .lunch-band {
+      position: absolute;
+      top: 2px;
+      bottom: 2px;
+      // janela 07:30–18:00 = 630min; almoço inicia 12:00 = 270min; termina 13:30 = 360min
+      left: calc((270 / 630) * 100%);
+      width: calc(((360 - 270) / 630) * 100%);
+      background: rgba(0,0,0,0.15);
+      border-left: 2px solid #000;
+      border-right: 2px solid #000;
+      pointer-events: none;
+    }
+  }
+}
+
+// Card de alocação (funcionário + tempo)
+.alocacao-card {
+  // Cor padrão: cinza
+  background: linear-gradient(135deg, #95a5a6 0%, #7f8c8d 100%);
+  border-radius: 4px;
+  padding: 4px 8px;
+  color: white;
+  font-size: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  // width calculada via inline style
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: scale(1.05);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+  }
+
+  // Quando outro processo está selecionado, fica mais desfocado
+  &.desfocado {
+    opacity: 0.3;
+    filter: grayscale(50%);
+  }
+
+  // Quando este processo está selecionado
+  &.selecionado {
+    background: linear-gradient(135deg, $cor-secundaria 0%, darken($cor-secundaria, 10%) 100%);
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px rgba(46, 204, 113, 0.5);
+    border: 2px solid darken($cor-secundaria, 15%);
+    z-index: 10;
+  }
+
+  .funcionario-badge {
+    font-weight: bold;
+    font-size: 11px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .tempo-info {
+    font-size: 9px;
+    opacity: 0.9;
+  }
+}
+
+// Status background variants
+.alocacao-card.status-amarelo { background: linear-gradient(135deg, #f1c40f 0%, #d4ac0d 100%); color: #2c3e50; }
+.alocacao-card.status-laranja { background: linear-gradient(135deg, #e67e22 0%, #cf711e 100%); }
+.alocacao-card.status-vermelho { background: linear-gradient(135deg, #e74c3c 0%, #cb4335 100%); }
+.alocacao-card.status-azul { background: linear-gradient(135deg, #2980b9 0%, #1f6391 100%); }
+
+// Incomplete card: red bottom border
+.alocacao-card.card-incompleto { border-bottom: 3px solid #e74c3c; }
+
+// Scrollbar customizada
+.erp-sidebar,
+.erp-timeline {
+  &::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: $cor-fundo;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: $cor-borda;
+    border-radius: 4px;
+
+    &:hover {
+      background: darken($cor-borda, 10%);
+    }
+  }
+}
+
+// Modal overlay
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-card {
+  width: 600px;
+  max-width: 90vw;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+  overflow: hidden;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: $cor-primaria;
+  color: #fff;
+  padding: 12px 16px;
+}
+
+.modal-close {
+  background: rgba(255,255,255,0.2);
+  border: none;
+  color: #fff;
+  border-radius: 4px;
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+}
+
+.modal-body {
+  padding: 16px;
+  display: grid;
+  gap: 8px;
+}
+
+.modal-row {
+  display: flex;
+  gap: 10px;
+  font-size: 14px;
+  color: $cor-texto;
+  span { font-weight: 600; }
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  padding: 12px 16px 16px;
+}
+
+.btn {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn.amarelo { background: #f1c40f; color: #2c3e50; }
+.btn.laranja { background: #e67e22; }
+.btn.vermelho { background: #e74c3c; }
+.btn.azul { background: #2980b9; }

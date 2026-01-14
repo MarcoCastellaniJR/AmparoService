@@ -1,0 +1,155 @@
+/* Tema e variáveis para melhorar contraste */
+.gerfin-theme {
+	--bg-page: #ffffff;
+	--bg-panel: #ffffff;
+	--bg-card: #fbfdff;
+	--border: #e0e6ed;
+	--border-soft: #ccd6e0;
+	--text: #2c3e50;
+	--text-muted: #59636e;
+	--muted: #7f8c8d;
+	--primary: #3498db;
+	--primary-contrast: #ffffff;
+	--grid-gap: 12px;
+}
+
+.gerfin-page { width: 100vw; min-height: 100vh; display: flex; background: var(--bg-page); }
+.gerfin-layout { flex: 1; display: grid; grid-template-rows: auto 1fr; gap: var(--grid-gap); padding: 12px; }
+
+/* Filtros */
+.gerfin-filtros { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 8px; padding: 12px; display: grid; gap: 12px; }
+.filtro-modo { display: flex; align-items: center; gap: 12px; }
+
+.filtro-mensal { display: grid; grid-template-columns: 1fr auto; gap: 12px; }
+.mes-lista { display: grid; grid-template-columns: repeat(12, 1fr); gap: 6px; }
+.mes-item { padding: 8px 10px; border: 1px solid var(--border-soft); border-radius: 6px; background: var(--bg-card); color: var(--text); cursor: pointer; }
+.mes-item.active { background: var(--primary); color: var(--primary-contrast); border-color: var(--primary); }
+.ano-input { display: grid; gap: 6px; }
+.ano-input input { padding: 8px 10px; border: 1px solid var(--border-soft); border-radius: 6px; color: var(--text); background: var(--bg-card); }
+
+.filtro-semanal { display: grid; grid-template-columns: 1fr auto; gap: 12px; }
+.semana-lista { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.semana-item { padding: 8px 10px; border: 1px solid var(--border-soft); border-radius: 6px; background: var(--bg-card); color: var(--text); cursor: pointer; }
+.semana-item.active { background: var(--primary); color: var(--primary-contrast); border-color: var(--primary); }
+
+/* Conteúdo */
+.gerfin-conteudo { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 8px; padding: 16px; display: grid; gap: 12px; }
+.card { border: 1px solid var(--border); border-radius: 8px; padding: 12px; background: var(--bg-card); }
+.card h3 { margin: 0 0 8px 0; color: var(--text); }
+
+/* KPIs */
+.kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.kpi-item { display: flex; justify-content: space-between; border: 1px dashed var(--border); border-radius: 6px; padding: 8px 10px; background: var(--bg-panel); }
+.kpi-item span { color: var(--muted); }
+.kpi-item strong { color: var(--text); }
+
+/* Inputs/selects for clarity */
+.gerfin-filtros label { color: var(--text); }
+.gerfin-filtros select { padding: 8px 10px; border: 1px solid var(--border-soft); border-radius: 6px; background: var(--bg-card); color: var(--text); }
+
+/* Tabs */
+.gerfin-tabs { display: flex; gap: 8px; margin-bottom: 8px; }
+.tab-btn { padding: 8px 14px; border: 1px solid var(--border-soft); background: var(--bg-card); color: var(--text); border-radius: 6px; cursor: pointer; font-size: 13px; }
+.tab-btn.active { background: var(--primary); color: var(--primary-contrast); border-color: var(--primary); }
+
+/* Cadastro form */
+.cadastro-form { display: grid; gap: 16px; }
+.form-row { display: grid; gap: 6px; }
+.form-row label { display: grid; gap: 4px; font-size: 13px; color: var(--text); }
+.form-row input, .form-row select { padding: 8px 10px; border: 1px solid var(--border-soft); border-radius: 6px; background: var(--bg-card); color: var(--text); }
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr)); gap: 12px; }
+.form-grid label { display: grid; gap: 4px; font-size: 12px; color: var(--text); }
+.form-grid input { padding: 8px 10px; border: 1px solid var(--border-soft); border-radius: 6px; background: var(--bg-card); color: var(--text); }
+.form-actions { display: flex; align-items: center; gap: 12px; }
+.form-actions button { padding: 10px 16px; background: var(--primary); color: var(--primary-contrast); border: none; border-radius: 6px; cursor: pointer; font-size: 14px; }
+.form-actions button:disabled { opacity: .6; cursor: not-allowed; }
+.form-msg { color: var(--text-muted); font-size: 13px; }
+/* currency-preview removed: formatting now inside input */
+
+/* Gráfico comparativo de metas (barras verticais) */
+.meta-comparativo-chart {
+  margin-top: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-panel);
+  padding: 16px;
+
+  h4 {
+    margin: 0 0 12px 0;
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 600;
+  }
+}
+
+.chart-container {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  gap: 8px;
+  height: 220px;
+  padding-top: 20px;
+}
+
+.chart-bar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+}
+
+.chart-percentage-top {
+  font-size: 11px;
+  color: var(--text);
+  font-weight: 600;
+  margin-bottom: 4px;
+  min-height: 16px;
+}
+
+.chart-bar-wrapper {
+  width: 100%;
+  max-width: 50px;
+  height: 150px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: var(--border-soft);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.chart-bar-vertical {
+  width: 100%;
+  border-radius: 4px 4px 0 0;
+  transition: height 0.3s ease;
+  min-height: 2px;
+}
+
+.chart-label-bottom {
+  font-size: 11px;
+  color: var(--text);
+  font-weight: 500;
+  margin-top: 6px;
+}
+
+/* Seleção de mês/ano de entrada na meta (lado a lado) */
+.form-row-mes-entrada {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.form-row-mes-entrada label {
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--text);
+}
+.form-row-mes-entrada input,
+.form-row-mes-entrada select {
+  padding: 8px 10px;
+  border: 1px solid var(--border-soft);
+  border-radius: 6px;
+  background: var(--bg-card);
+  color: var(--text);
+}

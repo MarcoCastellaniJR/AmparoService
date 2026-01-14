@@ -1,0 +1,485 @@
+.pagina_completa {
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  background-color: #ecf0f1;
+  overflow: hidden;
+}
+
+.geral-os {
+  width: 100%;
+  min-height: 120px;
+  background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 30px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  z-index: 100;
+  gap: 15px;
+}
+
+.decidir-os {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: rgba(255, 255, 255, 0.15);
+  border-radius: 30px;
+  padding: 4px;
+  position: relative;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.btn-dcd-os {
+  padding: 10px 30px;
+  border: none;
+  border-radius: 25px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 2;
+  position: relative;
+}
+.btn-dcd-os.active {
+  background-color: white;
+  color: #3498db;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+.btn-dcd-os:hover:not(.active) {
+  color: white;
+}
+
+.nova_os_box {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+}
+
+.btn-adicionar-os {
+  padding: 10px 20px;
+  border: 2px solid white;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: white;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+.btn-adicionar-os::-moz-placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+.btn-adicionar-os::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+.btn-adicionar-os:focus {
+  outline: none;
+  background-color: white;
+  color: #2c3e50;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+.btn-adicionar-os:focus::-moz-placeholder {
+  color: #95a5a6;
+}
+.btn-adicionar-os:focus::placeholder {
+  color: #95a5a6;
+}
+
+button.btn-adicionar-os {
+  cursor: pointer;
+  background-color: #2ecc71;
+  border-color: #2ecc71;
+  color: white;
+}
+button.btn-adicionar-os:hover {
+  background-color: rgb(38.4928, 170.7072, 94.5584);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(46, 204, 113, 0.3);
+}
+button.btn-adicionar-os:active {
+  transform: translateY(0);
+}
+
+button.btn-selecionar-os {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-color: white;
+}
+button.btn-selecionar-os:hover {
+  background-color: white;
+  color: #3498db;
+}
+
+select.btn-adicionar-os {
+  cursor: pointer;
+  -webkit-appearance: none;
+     -moz-appearance: none;
+          appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='white' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 35px;
+}
+select.btn-adicionar-os option {
+  background-color: white;
+  color: #2c3e50;
+}
+
+.os-descricao-box {
+  padding: 12px 20px;
+  background-color: rgba(255, 255, 255, 0.95);
+  border-radius: 8px;
+  color: #2c3e50;
+  font-size: 14px;
+  max-width: 500px;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+.os-descricao-box strong {
+  color: #3498db;
+}
+
+.geral-pecas-processos {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 10px;
+  gap: 10px;
+}
+
+.adicionar-pecas {
+  background: white;
+  border-radius: 8px;
+  padding: 15px 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+
+.add-nova-peca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.add-nova-peca .nome_peca {
+  padding: 10px 16px;
+  border: 2px solid #bdc3c7;
+  border-radius: 6px;
+  font-size: 14px;
+  min-width: 250px;
+  transition: all 0.3s ease;
+}
+.add-nova-peca .nome_peca:focus {
+  outline: none;
+  border-color: #3498db;
+  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+}
+.add-nova-peca .btn-adicionar-peca {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #2ecc71 0%, rgb(38.4928, 170.7072, 94.5584) 100%);
+  color: white;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 6px rgba(46, 204, 113, 0.3);
+}
+.add-nova-peca .btn-adicionar-peca:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(46, 204, 113, 0.4);
+}
+.add-nova-peca .btn-adicionar-peca:active {
+  transform: translateY(0);
+}
+.add-nova-peca .btn-adicionar-peca:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.corpo-pecas-processos {
+  flex: 1;
+  display: flex;
+  gap: 10px;
+  overflow: hidden;
+}
+
+.listagem-pecas {
+  width: 250px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  padding: 15px;
+  gap: 10px;
+}
+.listagem-pecas h3 {
+  margin: 0 0 10px 0;
+  color: #2c3e50;
+  font-size: 16px;
+  font-weight: 600;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #bdc3c7;
+}
+.listagem-pecas .item-peca {
+  padding: 12px 15px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, rgb(246.9309623431, 250.9058577406, 253.5690376569) 0%, rgb(225.2719665272, 239.9163179916, 249.7280334728) 100%);
+  color: #2c3e50;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+  text-align: center;
+}
+.listagem-pecas .item-peca:hover {
+  background: linear-gradient(135deg, rgb(225.2719665272, 239.9163179916, 249.7280334728) 0%, rgb(203.6129707113, 228.9267782427, 245.8870292887) 100%);
+  transform: translateX(5px);
+  border-color: #3498db;
+}
+.listagem-pecas .item-peca.active {
+  background: linear-gradient(135deg, #3498db 0%, rgb(34.6744769874, 130.9924686192, 195.5255230126) 100%);
+  color: white;
+  border-color: rgb(33.1380753138, 125.1882845188, 186.8619246862);
+  box-shadow: 0 3px 10px rgba(52, 152, 219, 0.4);
+}
+.listagem-pecas .acoes-peca {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 2px solid #bdc3c7;
+}
+.listagem-pecas .acoes-peca button {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.listagem-pecas .acoes-peca button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+.listagem-pecas .acoes-peca .btn-apagar {
+  background: #e74c3c;
+  color: white;
+}
+.listagem-pecas .acoes-peca .btn-retirar {
+  background: #95a5a6;
+  color: white;
+}
+
+.processos-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: hidden;
+}
+
+.processos-pecas {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  padding: 15px;
+}
+.processos-pecas h3 {
+  margin: 0 0 12px 0;
+  color: #2c3e50;
+  font-size: 16px;
+  font-weight: 600;
+}
+.processos-pecas .adicionar-pecas-btns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+}
+.processos-pecas .btn-adicionar-maquina {
+  padding: 10px 16px;
+  border: 2px solid #bdc3c7;
+  border-radius: 6px;
+  background: linear-gradient(135deg, rgb(246.9309623431, 250.9058577406, 253.5690376569) 0%, rgb(233.9355648536, 244.3121338912, 251.2644351464) 100%);
+  color: #2c3e50;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.processos-pecas .btn-adicionar-maquina:hover:not(:disabled) {
+  background: linear-gradient(135deg, #3498db 0%, rgb(36.9790794979, 139.6987447699, 208.5209205021) 100%);
+  color: white;
+  border-color: #3498db;
+  transform: translateY(-2px);
+  box-shadow: 0 3px 8px rgba(52, 152, 219, 0.3);
+}
+.processos-pecas .btn-adicionar-maquina:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.adicionar-processo-customizado {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  padding: 15px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.adicionar-processo-customizado .input-processo-custom {
+  flex: 1;
+  padding: 10px 16px;
+  border: 2px solid #bdc3c7;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+.adicionar-processo-customizado .input-processo-custom:focus {
+  outline: none;
+  border-color: #2ecc71;
+  box-shadow: 0 0 0 3px rgba(46, 204, 113, 0.1);
+}
+.adicionar-processo-customizado .btn-adicionar-custom {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #2ecc71 0%, rgb(38.4928, 170.7072, 94.5584) 100%);
+  color: white;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+.adicionar-processo-customizado .btn-adicionar-custom:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(46, 204, 113, 0.4);
+}
+.adicionar-processo-customizado .btn-adicionar-custom:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.listagem-processos {
+  flex: 1;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  padding: 15px;
+  overflow-y: auto;
+}
+.listagem-processos h3 {
+  margin: 0 0 15px 0;
+  color: #2c3e50;
+  font-size: 16px;
+  font-weight: 600;
+}
+.listagem-processos table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.listagem-processos table thead {
+  position: sticky;
+  top: 0;
+  background: linear-gradient(135deg, #3498db 0%, rgb(36.9790794979, 139.6987447699, 208.5209205021) 100%);
+  color: white;
+  z-index: 10;
+}
+.listagem-processos table thead th {
+  padding: 12px 10px;
+  text-align: left;
+  font-weight: 600;
+  border-bottom: 2px solid rgb(33.1380753138, 125.1882845188, 186.8619246862);
+}
+.listagem-processos table tbody tr {
+  border-bottom: 1px solid rgb(216.5901639344, 220.0819672131, 222.4098360656);
+  transition: background-color 0.2s ease;
+}
+.listagem-processos table tbody tr:hover {
+  background-color: white;
+}
+.listagem-processos table tbody tr td {
+  padding: 10px;
+}
+.listagem-processos table tbody tr td input[type=datetime-local],
+.listagem-processos table tbody tr td select {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid #bdc3c7;
+  border-radius: 4px;
+  font-size: 12px;
+  transition: all 0.2s ease;
+}
+.listagem-processos table tbody tr td input[type=datetime-local]:focus,
+.listagem-processos table tbody tr td select:focus {
+  outline: none;
+  border-color: #3498db;
+  box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.1);
+}
+.listagem-processos table tbody tr td button {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+.listagem-processos table tbody tr td button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+.listagem-processos table tbody tr td .btn-salvar {
+  background: #2ecc71;
+  color: white;
+  margin-right: 6px;
+}
+.listagem-processos table tbody tr td .btn-apagar-processo {
+  background: #e74c3c;
+  color: white;
+}
+.listagem-processos .mensagem-vazia {
+  text-align: center;
+  color: #95a5a6;
+  padding: 40px 20px;
+  font-size: 14px;
+}
+
+.listagem-pecas::-webkit-scrollbar,
+.listagem-processos::-webkit-scrollbar {
+  width: 8px;
+}
+.listagem-pecas::-webkit-scrollbar-track,
+.listagem-processos::-webkit-scrollbar-track {
+  background: #ecf0f1;
+  border-radius: 4px;
+}
+.listagem-pecas::-webkit-scrollbar-thumb,
+.listagem-processos::-webkit-scrollbar-thumb {
+  background: #bdc3c7;
+  border-radius: 4px;
+}
+.listagem-pecas::-webkit-scrollbar-thumb:hover,
+.listagem-processos::-webkit-scrollbar-thumb:hover {
+  background: rgb(161.4098360656, 169.9180327869, 175.5901639344);
+}/*# sourceMappingURL=add_os.css.map */

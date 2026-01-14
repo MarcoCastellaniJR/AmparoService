@@ -1,0 +1,11 @@
+USE fabrica;
+
+CREATE TABLE IF NOT EXISTS chat_message (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  os_id INT NOT NULL,
+  autor VARCHAR(100) NOT NULL,
+  texto TEXT NULL,
+  imagem VARCHAR(255) NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_chat_os (os_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

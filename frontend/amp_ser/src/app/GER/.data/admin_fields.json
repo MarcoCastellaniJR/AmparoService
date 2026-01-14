@@ -1,0 +1,16 @@
+{
+  "metaMensal": {
+    "2025-12": {
+      "metaFaturamento": 0
+    }
+  },
+  "osFinanceiro": {
+    "11": {
+      "previsto": 20000,
+      "gasto": 1000,
+      "observacoes": "",
+      "lucro": 19000,
+      "percentMeta": 0
+    }
+  }
+}

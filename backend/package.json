@@ -1,0 +1,7 @@
+{
+  "type": "module",
+  "dependencies": {
+    "mysql2": "^3.16.0",
+    "pdf-lib": "^1.17.1"
+  }
+}

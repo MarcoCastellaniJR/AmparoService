@@ -1,0 +1,58 @@
+/* ERP Timeline redesigned layout for stacked, non-overlapping cards */
+
+/* Columns: header + content area */
+.timeline-content { display: flex; gap: 0; }
+.timeline-day-column { min-width: 120px; display: grid; grid-template-rows: auto 1fr; border-right: 1px solid #d8dee2; background: #fff; }
+.dia-header { position: sticky; top: 0; z-index: 5; }
+
+/* Content: flow stack, no absolute positioning overlap */
+.timeline-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  height: 100%;
+  position: relative;
+  overflow: visible;
+}
+
+/* Lane per funcionário */
+.func-lane { width: 100%; position: relative; background: transparent; }
+.func-lane + .func-lane { border-top: 1px dashed #e0e6ed; }
+
+/* Lunch band spans full content height */
+.lunch-band { left: 0; right: 0; top: 2px; bottom: 2px; position: absolute; background: rgba(0,0,0,0.08); border-left: 2px solid #000; border-right: 2px solid #000; pointer-events: none; }
+
+/* Allocation cards: stacked blocks with minimum height */
+.alocacao-card {
+  position: relative; /* static flow to stack */
+  min-height: 50px;
+  width: 100%;
+  margin: 0; /* no overlapping shifts */
+  padding: 8px 10px;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Maintain existing color themes */
+.alocacao-card.status-amarelo { background: linear-gradient(135deg, #f1c40f 0%, #d4ac0d 100%); color: #2c3e50; }
+.alocacao-card.status-laranja { background: linear-gradient(135deg, #e67e22 0%, #cf711e 100%); }
+.alocacao-card.status-vermelho { background: linear-gradient(135deg, #e74c3c 0%, #cb4335 100%); }
+.alocacao-card.status-azul { background: linear-gradient(135deg, #2980b9 0%, #1f6391 100%); }
+.alocacao-card.status-verde { background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%); }
+.alocacao-card.desfocado-os { opacity: 0.5; }
+
+/* Text inside cards */
+.funcionario-badge { font-weight: 700; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ident-info { font-size: 10px; opacity: 0.95; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tempo-info { font-size: 10px; opacity: 0.9; }
+
+/* Interactions: keep click/hover, reduce excessive zoom to avoid overlap */
+.alocacao-card:hover { transform: scale(1.03); box-shadow: 0 6px 14px rgba(0,0,0,0.25); }
+.alocacao-card.selecionado { outline: 2px solid #1f8d4e; box-shadow: 0 6px 14px rgba(46,204,113,0.35); }
+
+/* Disable previous full-width hover expansion to avoid layout jump */
+.timeline-day-column .alocacao-card:hover { left: auto !important; width: 100% !important; min-width: 100% !important; }

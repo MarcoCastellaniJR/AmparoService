@@ -1,0 +1,104 @@
+/* Estilos da Home Amparo Service */
+.home-page { width: 100vw; min-height: 100vh; display: grid; grid-template-rows: auto 1fr; background: #f7f9fc; }
+.home-header { display:flex; align-items:center; justify-content:space-between; padding:16px 24px; background:#ffffff; border-bottom:1px solid #e5eaf0; }
+.brand { display:flex; align-items:center; gap:12px; }
+.brand-logo { width:40px; height:40px; border-radius:8px; background:#3498db; }
+.brand-title { font-weight:700; font-size:18px; color:#2c3e50; }
+.home-content { padding:24px; }
+.nav-grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap:16px; }
+.nav-card { background:#fff; border:1px solid #e0e6ed; border-radius:10px; padding:16px; display:grid; gap:8px; cursor:pointer; }
+.nav-card:hover { border-color:#3498db; box-shadow:0 2px 8px rgba(0,0,0,0.06); }
+.nav-title { font-weight:600; color:#000; }
+.nav-desc { color:#59636e; font-size:12px; }
+
+/* Modal para seleção de OS */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: #fff;
+  border-radius: 10px;
+  padding: 24px;
+  max-width: 600px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.modal-content h3 {
+  margin: 0 0 16px 0;
+  color: #2c3e50;
+}
+
+.os-list {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.os-item {
+  padding: 12px;
+  border: 1px solid #e0e6ed;
+  border-radius: 6px;
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: 1fr 2fr auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.os-item:hover {
+  background: #f8f9fa;
+  border-color: #3498db;
+}
+
+.os-codigo {
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.os-desc {
+  color: #59636e;
+  font-size: 14px;
+}
+
+.os-status {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.os-status.ativa {
+  background: #d4edda;
+  color: #155724;
+}
+
+.os-status.inativa {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+.modal-close {
+  padding: 8px 16px;
+  background: #6c757d;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.modal-close:hover {
+  background: #5a6268;
+}
